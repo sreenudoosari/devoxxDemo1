@@ -11,14 +11,14 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api/payments")
 public class PaymentController {
 
-    private final PaymentService paymentService;
+  private final PaymentService paymentService;
 
-    public PaymentController(PaymentService paymentService) {
-        this.paymentService = paymentService;
-    }
+  public PaymentController(PaymentService paymentService) {
+    this.paymentService = paymentService;
+  }
 
-    @GetMapping("/{reference}/status")
-    public PaymentStatusResponse getStatus(@PathVariable String reference) {
-        return PaymentStatusResponse.from(paymentService.getByReference(reference));
-    }
+  @GetMapping("/{reference}/status")
+  public PaymentStatusResponse getStatus(@PathVariable String reference) {
+    return PaymentStatusResponse.from(paymentService.getByReference(reference));
+  }
 }

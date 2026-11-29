@@ -7,12 +7,11 @@ import org.springframework.boot.test.web.server.LocalServerPort;
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 class PaymentStatusKarateIT {
 
-    @LocalServerPort
-    int port;
+  @LocalServerPort int port;
 
-    @Karate.Test
-    Karate paymentsFunctionalSuite() {
-        System.setProperty("karate.server.port", String.valueOf(port));
-        return Karate.run("classpath:karate/payments");
-    }
+  @Karate.Test
+  Karate paymentsFunctionalSuite() {
+    System.setProperty("karate.server.port", String.valueOf(port));
+    return Karate.run("classpath:karate/payments");
+  }
 }

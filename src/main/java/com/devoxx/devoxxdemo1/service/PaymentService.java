@@ -9,14 +9,15 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional(readOnly = true)
 public class PaymentService {
 
-    private final PaymentRepository paymentRepository;
+  private final PaymentRepository paymentRepository;
 
-    public PaymentService(PaymentRepository paymentRepository) {
-        this.paymentRepository = paymentRepository;
-    }
+  public PaymentService(PaymentRepository paymentRepository) {
+    this.paymentRepository = paymentRepository;
+  }
 
-    public Payment getByReference(String reference) {
-        return paymentRepository.findByReference(reference)
-                .orElseThrow(() -> new PaymentNotFoundException(reference));
-    }
+  public Payment getByReference(String reference) {
+    return paymentRepository
+        .findByReference(reference)
+        .orElseThrow(() -> new PaymentNotFoundException(reference));
+  }
 }
